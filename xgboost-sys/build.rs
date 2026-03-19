@@ -17,7 +17,10 @@ fn main() {
 
     #[cfg(feature = "cuda")]
     let bindings = bindings.clang_arg("-I/usr/local/cuda/include");
-    let bindings = bindings.generate().expect("Unable to generate bindings.");
+    let bindings = bindings
+        .layout_tests(false)
+        .generate()
+        .expect("Unable to generate bindings.");
 
     let out_path = PathBuf::from(&out_dir);
     bindings
